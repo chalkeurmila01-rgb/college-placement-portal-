@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Portal - Login & Register</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 20px 0;
+    }
+    .card { border-radius: 15px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4 shadow-lg">
+        <h3 class="text-center text-primary fw-bold mb-3">Placement Portal</h3>
+
+        <ul class="nav nav-pills nav-fill mb-3">
+          <li class="nav-item">
+            <button type="button" class="nav-link active" id="tabLogin" onclick="switchMode('login')">Login</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" id="tabStudentReg" onclick="switchMode('studentReg')">Student Register</button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" id="tabRecruiterReg" onclick="switchMode('recruiterReg')">Recruiter Register</button>
+          </li>
+        </ul>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select id="loginRole" class="form-select">
+              <option value="student">Student</option>
+              <option value="recruiter">Recruiter / Company</option>
+              <option value="admin">TPO / Admin</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="loginEmail" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="loginPass" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <!-- Student Register Form -->
+        <form id="studentRegForm" style="display:none;">
+          <div class="mb-2">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="sName" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" id="sEmail" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Phone</label>
+            <input type="tel" id="sPhone" class="form-control" required>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label">Branch</label>
+              <input type="text" id="sBranch" class="form-control" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">CGPA</label>
+              <input type="number" step="0.01" id="sCgpa" class="form-control" required>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Resume Link (Drive/URL)</label>
+            <input type="url" id="sResume" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="sPass" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register Student</button>
+        </form>
+
+        <!-- Recruiter Register Form -->
+        <form id="recruiterRegForm" style="display:none;">
+          <div class="mb-2">
+            <label class="form-label">Company Name</label>
+            <input type="text" id="rCompany" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">HR Name</label>
+            <input type="text" id="rHrName" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">HR Email</label>
+            <input type="email" id="rEmail" class="form-control" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contact Number</label>
+            <input type="tel" id="rPhone" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="rPass" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-dark w-100">Register Company (Pending Approval)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getDatabase, ref, push, get } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_firebaseapp.com",
+    databaseURL: "https://YOUR_firebaseio.com",
+    projectId: "YOUR_PROJECT",
+    storageBucket: "YOUR_appspot.com",
+    messagingSenderId: "123456",
+    appId: "1:123456:web:abcdef"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.switchMode = (mode) => {
+    document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
+    document.getElementById('studentRegForm').style.display = mode === 'studentReg' ? 'block' : 'none';
+    document.getElementById('recruiterRegForm').style.display = mode === 'recruiterReg' ? 'block' : 'none';
+
+    document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+    document.getElementById('tabStudentReg').classList.toggle('active', mode === 'studentReg');
+    document.getElementById('tabRecruiterReg').classList.toggle('active', mode === 'recruiterReg');
+  };
+
+  document.getElementById('studentRegForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await push(ref(db, 'students'), {
+      name: document.getElementById('sName').value,
+      email: document.getElementById('sEmail').value,
+      phone: document.getElementById('sPhone').value,
+      branch: document.getElementById('sBranch').value,
+      cgpa: parseFloat(document.getElementById('sCgpa').value),
+      resume: document.getElementById('sResume').value,
+      password: document.getElementById('sPass').value
+    });
+    alert("Student registered! Please login.");
+    switchMode('login');
+  });
+
+  document.getElementById('recruiterRegForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await push(ref(db, 'recruiters'), {
+      company: document.getElementById('rCompany').value,
+      hrName: document.getElementById('rHrName').value,
+      email: document.getElementById('rEmail').value,
+      phone: document.getElementById('rPhone').value,
+      password: document.getElementById('rPass').value,
+      approved: false
+    });
+    alert("Company registered! Wait for TPO/Admin approval.");
+    switchMode('login');
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const role = document.getElementById('loginRole').value;
+    const email = document.getElementById('loginEmail').value;
+    const pass = document.getElementById('loginPass').value;
+
+    if (role === 'admin') {
+      if (email === 'admin@college.com' && pass === 'admin123') {
+        localStorage.setItem('userRole', 'admin');
+        localStorage.setItem('userName', 'TPO Admin');
+        window.location.href = 'dashboard.html';
+      } else {
+        alert("Invalid admin credentials.");
+      }
+      return;
+    }
+
+    if (role === 'student') {
+      const snap = await get(ref(db, 'students'));
+      let found = null;
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          const val = child.val();
+          if (val.email === email && val.password === pass) found = val;
+        });
+      }
+      if (found) {
+        localStorage.setItem('userRole', 'student');
+        localStorage.setItem('userName', found.name);
+        localStorage.setItem('userEmail', found.email);
+        localStorage.setItem('userPhone', found.phone);
+        localStorage.setItem('userBranch', found.branch);
+        localStorage.setItem('userCgpa', found.cgpa);
+        localStorage.setItem('userResume', found.resume);
+        window.location.href = 'dashboard.html';
+      } else {
+        alert("Invalid student credentials.");
+      }
+      return;
+    }
+
+    if (role === 'recruiter') {
+      const snap = await get(ref(db, 'recruiters'));
+      let found = null;
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          const val = child.val();
+          if (val.email === email && val.password === pass) found = val;
+        });
+      }
+      if (!found) {
+        alert("Invalid recruiter credentials.");
+        return;
+      }
+      if (!found.approved) {
+        alert("Your company is pending TPO/Admin approval.");
+        return;
+      }
+      localStorage.setItem('userRole', 'recruiter');
+      localStorage.setItem('userName', found.hrName);
+      localStorage.setItem('companyName', found.company);
+      localStorage.setItem('recruiterEmail', found.email);
+      localStorage.setItem('recruiterPhone', found.phone);
+      window.location.href = 'dashboard.html';
+    }
+  });
+</script>
+</body>
+</html>
