@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications | Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    color: #1e293b;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 230px;
+    background: white;
+    padding: 25px 15px;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+}
+
+.sidebar h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin: 10px 12px 18px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #e6f0fc;
+    color: #155eaa;
+    font-weight: bold;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #102b50;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.summary-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.summary-card strong {
+    color: #155eaa;
+    font-size: 27px;
+}
+
+.application-section {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.application-section h2 {
+    color: #102b50;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+th {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+td {
+    color: #475569;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.status.shortlisted {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status.selected {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.message {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+footer {
+    background: #091c35;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .sidebar h3 {
+        display: none;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 Placement Portal</div>
+
+    <div class="header-right">
+        <a href="student-dashboard.html">Dashboard</a>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>STUDENT MENU</h3>
+
+        <a href="student-dashboard.html">🏠 Dashboard</a>
+        <a href="student-profile.html">👤 My Profile</a>
+        <a href="jobs.html">💼 Available Jobs</a>
+        <a href="my-applications.html" class="active">📄 My Applications</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="heading">
+            <h1>My Applications</h1>
+            <p>Track all your job applications and their current status.</p>
+        </div>
+
+        <p class="message" id="message">
+            Loading your applications...
+        </p>
+
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>Total Applications</h3>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <h3>Shortlisted</h3>
+                <strong id="shortlistedCount">0</strong>
+            </div>
+
+            <div class="summary-card">
+                <h3>Selected</h3>
+                <strong id="selectedCount">0</strong>
+            </div>
+
+        </section>
+
+        <section class="application-section">
+
+            <h2>Application History</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Role</th>
+                            <th>Company</th>
+                            <th>Application Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationTable">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="empty-message" id="emptyMessage" hidden>
+                You have not applied for any jobs yet.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    © 2026 College Placement Portal. All Rights Reserved.
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    get
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyAy--obIP_rQVQvFX197qpF2XXONEzNwSk",
+    authDomain: "college-placement-portal-3eb53.firebaseapp.com",
+    databaseURL: "https://college-placement-portal-3eb53-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "college-placement-portal-3eb53",
+    storageBucket: "college-placement-portal-3eb53.firebasestorage.app",
+    messagingSenderId: "540505059256",
+    appId: "1:540505059256:web:d1af2e0f450d1a766ae94d",
+    measurementId: "G-SKSE0T21LE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+
+const message = document.getElementById("message");
+const table = document.getElementById("applicationTable");
+const emptyMessage = document.getElementById("emptyMessage");
+
+// Authentication Check
+onAuthStateChanged(auth, async function(user) {
+
+    if (!user) {
+        window.location.replace("student-login.html");
+        return;
+    }
+
+    try {
+
+        const studentSnapshot = await get(
+            ref(database, "students/" + user.uid)
+        );
+
+        if (!studentSnapshot.exists() ||
+            studentSnapshot.val().role !== "student") {
+
+            await signOut(auth);
+            window.location.replace("student-login.html");
+            return;
+        }
+
+        await loadApplications(user);
+
+    } catch(error) {
+
+        console.error("Authentication Error:", error);
+
+        message.textContent =
+            "Unable to verify student account.";
+
+    }
+
+});
+
+// Load Applications
+async function loadApplications(user) {
+
+    try {
+
+        const snapshot = await get(ref(database, "applications"));
+
+        table.innerHTML = "";
+
+        if (!snapshot.exists()) {
+
+            message.textContent = "";
+            emptyMessage.hidden = false;
+            return;
+        }
+
+        const applications = Object.entries(snapshot.val())
+            .filter(([id, application]) =>
+                application &&
+                application.studentId === user.uid
+            );
+
+        let shortlisted = 0;
+        let selected = 0;
+
+        if (applications.length === 0) {
+
+            message.textContent = "";
+            emptyMessage.hidden = false;
+            return;
+        }
+
+        emptyMessage.hidden = true;
+
+        message.textContent =
+            applications.length + " applications found.";
+
+        applications.forEach(([id, application]) => {
+
+            const status = String(
+                application.status || "Applied"
+            );
+
+            const normalizedStatus = status.toLowerCase();
+
+            if (normalizedStatus === "shortlisted") {
+                shortlisted++;
+            }
+
+            if (normalizedStatus === "selected") {
+                selected++;
+            }
+
+            const row = document.createElement("tr");
+
+            const jobCell = document.createElement("td");
+            jobCell.textContent = application.jobTitle || "Job Role";
+
+            const companyCell = document.createElement("td");
+            companyCell.textContent =
+                application.companyName || "Company";
+
+            const dateCell = document.createElement("td");
+
+            if (application.appliedAt) {
+
+                const date = new Date(application.appliedAt);
+
+                dateCell.textContent =
+                    isNaN(date.getTime())
+                    ? "Not available"
+                    : date.toLocaleDateString("en-IN");
+
+            } else {
+
+                dateCell.textContent = "Not available";
+
+            }
+
+            const statusCell = document.createElement("td");
+
+            const statusBadge = document.createElement("span");
+            statusBadge.className = "status";
+
+            if (normalizedStatus === "shortlisted") {
+                statusBadge.classList.add("shortlisted");
+            } else if (normalizedStatus === "rejected") {
+                statusBadge.classList.add("rejected");
+            } else if (normalizedStatus === "selected") {
+                statusBadge.classList.add("selected");
+            }
+
+            statusBadge.textContent = status;
+
+            statusCell.appendChild(statusBadge);
+
+            row.append(
+                jobCell,
+                companyCell,
+                dateCell,
+                statusCell
+            );
+
+            table.appendChild(row);
+
+        });
+
+        document.getElementById("totalCount").textContent =
+            applications.length;
+
+        document.getElementById("shortlistedCount").textContent =
+            shortlisted;
+
+        document.getElementById("selectedCount").textContent =
+            selected;
+
+    } catch(error) {
+
+        console.error("Application Loading Error:", error);
+
+        message.textContent =
+            "Unable to load applications. Check database permissions.";
+
+    }
+
+}
+
+// Logout
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+
+    try {
+
+        await signOut(auth);
+        window.location.replace("student-login.html");
+
+    } catch(error) {
+
+        console.error("Logout Error:", error);
+        alert("Unable to logout. Please try again.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
