@@ -1,248 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Placement Portal - Login & Register</title>
-  <link href="https://jsdelivr.net" rel="stylesheet">
-  <style>
-    body {
-      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 20px 0;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #1e293b;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102b50, #1765a5);
+    color: white;
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: auto;
+    color: #dbeafe;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 7px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary {
+    background: white;
+    color: #102b50;
+}
+
+.secondary {
+    border: 1px solid white;
+    color: white;
+}
+
+.section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #102b50;
+}
+
+.section p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #102b50;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.about {
+    background: #eaf1fa;
+}
+
+.cta {
+    background: #102b50;
+    color: white;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.cta h2 {
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #091c35;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
     }
-    .card { border-radius: 15px; }
-  </style>
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+}
+</style>
 </head>
+
 <body>
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card p-4 shadow-lg">
-        <h3 class="text-center text-primary fw-bold mb-3">Placement Portal</h3>
 
-        <ul class="nav nav-pills nav-fill mb-3">
-          <li class="nav-item">
-            <button type="button" class="nav-link active" id="tabLogin" onclick="switchMode('login')">Login</button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" id="tabStudentReg" onclick="switchMode('studentReg')">Student Register</button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" id="tabRecruiterReg" onclick="switchMode('recruiterReg')">Recruiter Register</button>
-          </li>
-        </ul>
+<header>
+    <div class="logo">🎓 Placement Portal</div>
 
-        <!-- Login Form -->
-        <form id="loginForm">
-          <div class="mb-3">
-            <label class="form-label">Role</label>
-            <select id="loginRole" class="form-select">
-              <option value="student">Student</option>
-              <option value="recruiter">Recruiter / Company</option>
-              <option value="admin">TPO / Admin</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" id="loginEmail" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" id="loginPass" class="form-control" required>
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Login</button>
-        </form>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="student-login.html">Student Login</a>
+        <a href="student-register.html">Register</a>
+    </nav>
+</header>
 
-        <!-- Student Register Form -->
-        <form id="studentRegForm" style="display:none;">
-          <div class="mb-2">
-            <label class="form-label">Full Name</label>
-            <input type="text" id="sName" class="form-control" required>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">Email</label>
-            <input type="email" id="sEmail" class="form-control" required>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">Phone</label>
-            <input type="tel" id="sPhone" class="form-control" required>
-          </div>
-          <div class="row g-2 mb-2">
-            <div class="col-6">
-              <label class="form-label">Branch</label>
-              <input type="text" id="sBranch" class="form-control" required>
-            </div>
-            <div class="col-6">
-              <label class="form-label">CGPA</label>
-              <input type="number" step="0.01" id="sCgpa" class="form-control" required>
-            </div>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">Resume Link (Drive/URL)</label>
-            <input type="url" id="sResume" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" id="sPass" class="form-control" required>
-          </div>
-          <button type="submit" class="btn btn-success w-100">Register Student</button>
-        </form>
+<section class="hero">
+    <h1>Welcome to College Placement Portal</h1>
 
-        <!-- Recruiter Register Form -->
-        <form id="recruiterRegForm" style="display:none;">
-          <div class="mb-2">
-            <label class="form-label">Company Name</label>
-            <input type="text" id="rCompany" class="form-control" required>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">HR Name</label>
-            <input type="text" id="rHrName" class="form-control" required>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">HR Email</label>
-            <input type="email" id="rEmail" class="form-control" required>
-          </div>
-          <div class="mb-2">
-            <label class="form-label">Contact Number</label>
-            <input type="tel" id="rPhone" class="form-control" required>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" id="rPass" class="form-control" required>
-          </div>
-          <button type="submit" class="btn btn-dark w-100">Register Company (Pending Approval)</button>
-        </form>
-      </div>
+    <p>
+        Connecting Students with Career Opportunities.
+        Explore job opportunities, connect with recruiters
+        and take the next step towards your professional career.
+    </p>
+
+    <div class="buttons">
+        <a href="student-register.html" class="btn primary">
+            Get Started
+        </a>
+
+        <a href="student-login.html" class="btn secondary">
+            Student Login
+        </a>
     </div>
-  </div>
-</div>
+</section>
 
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getDatabase, ref, push, get } from "https://gstatic.com";
+<section class="section" id="features">
+    <h2>Our Portal Features</h2>
+    <p>Everything you need for your placement journey.</p>
 
-  const firebaseConfig = {
-  apiKey: "AIzaSyAy--obIP_rQVQvFX197qpF2XXONEzNwSk",
-  authDomain: "college-placement-portal-3eb53.firebaseapp.com",
-  databaseURL: "https://college-placement-portal-3eb53-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "college-placement-portal-3eb53",
-  storageBucket: "college-placement-portal-3eb53.firebasestorage.app",
-  messagingSenderId: "540505059256",
-  appId: "1:540505059256:web:d1af2e0f450d1a766ae94d",
-  measurementId: "G-SKSE0T21LE"
-};
+    <div class="cards">
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+        <div class="card">
+            <div class="icon">👨‍🎓</div>
+            <h3>Student Module</h3>
+            <p>Create your profile, explore job opportunities and track applications.</p>
+        </div>
 
-  window.switchMode = (mode) => {
-    document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
-    document.getElementById('studentRegForm').style.display = mode === 'studentReg' ? 'block' : 'none';
-    document.getElementById('recruiterRegForm').style.display = mode === 'recruiterReg' ? 'block' : 'none';
+        <div class="card">
+            <div class="icon">🏢</div>
+            <h3>Recruiter Module</h3>
+            <p>Post job openings and find eligible student candidates.</p>
+        </div>
 
-    document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-    document.getElementById('tabStudentReg').classList.toggle('active', mode === 'studentReg');
-    document.getElementById('tabRecruiterReg').classList.toggle('active', mode === 'recruiterReg');
-  };
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>TPO / Admin Module</h3>
+            <p>Manage placements, monitor activities and oversee recruitment.</p>
+        </div>
 
-  document.getElementById('studentRegForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    await push(ref(db, 'students'), {
-      name: document.getElementById('sName').value,
-      email: document.getElementById('sEmail').value,
-      phone: document.getElementById('sPhone').value,
-      branch: document.getElementById('sBranch').value,
-      cgpa: parseFloat(document.getElementById('sCgpa').value),
-      resume: document.getElementById('sResume').value,
-      password: document.getElementById('sPass').value
-    });
-    alert("Student registered! Please login.");
-    switchMode('login');
-  });
+    </div>
+</section>
 
-  document.getElementById('recruiterRegForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    await push(ref(db, 'recruiters'), {
-      company: document.getElementById('rCompany').value,
-      hrName: document.getElementById('rHrName').value,
-      email: document.getElementById('rEmail').value,
-      phone: document.getElementById('rPhone').value,
-      password: document.getElementById('rPass').value,
-      approved: false
-    });
-    alert("Company registered! Wait for TPO/Admin approval.");
-    switchMode('login');
-  });
+<section class="section about" id="about">
+    <h2>About Placement Portal</h2>
 
-  document.getElementById('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const role = document.getElementById('loginRole').value;
-    const email = document.getElementById('loginEmail').value;
-    const pass = document.getElementById('loginPass').value;
+    <p>
+        The College Placement Portal is a web-based platform
+        designed to simplify the campus recruitment process.
+        It provides a common platform for students, recruiters
+        and the Training and Placement Officer.
+    </p>
+</section>
 
-    if (role === 'admin') {
-      if (email === 'admin@college.com' && pass === 'admin123') {
-        localStorage.setItem('userRole', 'admin');
-        localStorage.setItem('userName', 'TPO Admin');
-        window.location.href = 'dashboard.html';
-      } else {
-        alert("Invalid admin credentials.");
-      }
-      return;
-    }
+<section class="cta">
+    <h2>Start Your Career Journey Today!</h2>
+    <p>Register and explore placement opportunities.</p>
 
-    if (role === 'student') {
-      const snap = await get(ref(db, 'students'));
-      let found = null;
-      if (snap.exists()) {
-        snap.forEach((child) => {
-          const val = child.val();
-          if (val.email === email && val.password === pass) found = val;
-        });
-      }
-      if (found) {
-        localStorage.setItem('userRole', 'student');
-        localStorage.setItem('userName', found.name);
-        localStorage.setItem('userEmail', found.email);
-        localStorage.setItem('userPhone', found.phone);
-        localStorage.setItem('userBranch', found.branch);
-        localStorage.setItem('userCgpa', found.cgpa);
-        localStorage.setItem('userResume', found.resume);
-        window.location.href = 'dashboard.html';
-      } else {
-        alert("Invalid student credentials.");
-      }
-      return;
-    }
+    <div class="buttons">
+        <a href="student-register.html" class="btn primary">
+            Register Now
+        </a>
+    </div>
+</section>
 
-    if (role === 'recruiter') {
-      const snap = await get(ref(db, 'recruiters'));
-      let found = null;
-      if (snap.exists()) {
-        snap.forEach((child) => {
-          const val = child.val();
-          if (val.email === email && val.password === pass) found = val;
-        });
-      }
-      if (!found) {
-        alert("Invalid recruiter credentials.");
-        return;
-      }
-      if (!found.approved) {
-        alert("Your company is pending TPO/Admin approval.");
-        return;
-      }
-      localStorage.setItem('userRole', 'recruiter');
-      localStorage.setItem('userName', found.hrName);
-      localStorage.setItem('companyName', found.company);
-      localStorage.setItem('recruiterEmail', found.email);
-      localStorage.setItem('recruiterPhone', found.phone);
-      window.location.href = 'dashboard.html';
-    }
-  });
+<footer>
+    <p>© 2026 College Placement Portal. All Rights Reserved.</p>
+    <p>Designed for College Training and Placement Activities.</p>
+</footer>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("College Placement Portal Loaded Successfully");
+});
 </script>
+
 </body>
 </html>
