@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | Placement Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    color: #1e293b;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 230px;
+    background: white;
+    padding: 25px 15px;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+}
+
+.sidebar h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin: 10px 12px 18px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #e6f0fc;
+    color: #155eaa;
+    font-weight: bold;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #102b50;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile-card {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    max-width: 850px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.profile-card h2 {
+    color: #102b50;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #155eaa;
+}
+
+.form-group input:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.edit-btn,
+.save-btn {
+    background: #155eaa;
+    color: white;
+}
+
+.cancel-btn {
+    background: #64748b;
+    color: white;
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+footer {
+    background: #091c35;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .sidebar h3 {
+        display: none;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 Placement Portal</div>
+
+    <div class="header-right">
+        <a href="student-dashboard.html">Dashboard</a>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>STUDENT MENU</h3>
+
+        <a href="student-dashboard.html">🏠 Dashboard</a>
+
+        <a href="student-profile.html" class="active">
+            👤 My Profile
+        </a>
+
+        <a href="jobs.html">💼 Available Jobs</a>
+
+        <a href="my-applications.html">📄 My Applications</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="page-heading">
+            <h1>My Profile</h1>
+            <p>View and manage your personal and academic information.</p>
+        </div>
+
+        <section class="profile-card">
+
+            <h2>Student Information</h2>
+
+            <p class="description">
+                Keep your information updated for placement opportunities.
+            </p>
+
+            <form id="profileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" required disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="mobile"
+                        pattern="[0-9]{10}" maxlength="10"
+                        required disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <input type="text" id="enrollment" required disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select id="department" required disabled>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Electronics Engineering">Electronics Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <select id="academicYear" required disabled>
+                            <option value="">Select Academic Year</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="button" class="edit-btn" id="editBtn">
+                        Edit Profile
+                    </button>
+
+                    <button type="submit" class="save-btn"
+                    id="saveBtn" hidden>
+                        Save Changes
+                    </button>
+
+                    <button type="button" class="cancel-btn"
+                    id="cancelBtn" hidden>
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="message"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    © 2026 College Placement Portal. All Rights Reserved.
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyAy--obIP_rQVQvFX197qpF2XXONEzNwSk",
+    authDomain: "college-placement-portal-3eb53.firebaseapp.com",
+    databaseURL: "https://college-placement-portal-3eb53-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "college-placement-portal-3eb53",
+    storageBucket: "college-placement-portal-3eb53.firebasestorage.app",
+    messagingSenderId: "540505059256",
+    appId: "1:540505059256:web:d1af2e0f450d1a766ae94d",
+    measurementId: "G-SKSE0T21LE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const database = getDatabase(app);
+
+let currentUser = null;
+let originalData = {};
+
+const fields = [
+    "fullName",
+    "mobile",
+    "enrollment",
+    "department",
+    "academicYear"
+];
+
+const message = document.getElementById("message");
+
+function setEditMode(enabled) {
+
+    fields.forEach(id => {
+        document.getElementById(id).disabled = !enabled;
+    });
+
+    document.getElementById("editBtn").hidden = enabled;
+    document.getElementById("saveBtn").hidden = !enabled;
+    document.getElementById("cancelBtn").hidden = !enabled;
+}
+
+function fillProfile(student) {
+
+    document.getElementById("fullName").value =
+        student.fullName || "";
+
+    document.getElementById("email").value =
+        student.email || currentUser.email || "";
+
+    document.getElementById("mobile").value =
+        student.mobile || "";
+
+    document.getElementById("enrollment").value =
+        student.enrollment || "";
+
+    document.getElementById("department").value =
+        student.department || "";
+
+    document.getElementById("academicYear").value =
+        student.academicYear || "";
+
+    originalData = {
+        fullName: student.fullName || "",
+        mobile: student.mobile || "",
+        enrollment: student.enrollment || "",
+        department: student.department || "",
+        academicYear: student.academicYear || ""
+    };
+}
+
+// Authentication Check
+onAuthStateChanged(auth, async function(user) {
+
+    if (!user) {
+        window.location.replace("student-login.html");
+        return;
+    }
+
+    currentUser = user;
+
+    try {
+
+        const studentRef = ref(database, "students/" + user.uid);
+        const snapshot = await get(studentRef);
+
+        if (!snapshot.exists() ||
+            snapshot.val().role !== "student") {
+
+            await signOut(auth);
+            window.location.replace("student-login.html");
+            return;
+        }
+
+        fillProfile(snapshot.val());
+
+    } catch(error) {
+
+        console.error("Profile Loading Error:", error);
+
+        message.style.color = "#dc3545";
+        message.textContent =
+            "Unable to load profile. Please check your internet connection or database permissions.";
+    }
+
+});
+
+// Edit Profile
+document.getElementById("editBtn")
+.addEventListener("click", function() {
+
+    message.textContent = "";
+    setEditMode(true);
+
+});
+
+// Cancel Editing
+document.getElementById("cancelBtn")
+.addEventListener("click", function() {
+
+    fillProfile(originalData);
+    setEditMode(false);
+
+    message.style.color = "#64748b";
+    message.textContent = "Changes cancelled.";
+
+});
+
+// Save Profile
+document.getElementById("profileForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const updatedData = {};
+
+    fields.forEach(id => {
+        updatedData[id] =
+            document.getElementById(id).value.trim();
+    });
+
+    if (updatedData.fullName.length < 3) {
+        message.style.color = "#dc3545";
+        message.textContent = "Please enter a valid full name.";
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(updatedData.mobile)) {
+        message.style.color = "#dc3545";
+        message.textContent = "Enter a valid 10-digit mobile number.";
+        return;
+    }
+
+    if (!updatedData.enrollment ||
+        !updatedData.department ||
+        !updatedData.academicYear) {
+
+        message.style.color = "#dc3545";
+        message.textContent = "Please complete all fields.";
+        return;
+    }
+
+    const saveBtn = document.getElementById("saveBtn");
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+
+        const studentRef = ref(
+            database,
+            "students/" + currentUser.uid
+        );
+
+        await update(studentRef, {
+            ...updatedData,
+            profileCompleted: true,
+            updatedAt: new Date().toISOString()
+        });
+
+        fillProfile(updatedData);
+        setEditMode(false);
+
+        message.style.color = "#15803d";
+        message.textContent = "Profile updated successfully!";
+
+    } catch(error) {
+
+        console.error("Profile Update Error:", error);
+
+        message.style.color = "#dc3545";
+        message.textContent =
+            "Unable to update profile. Please try again.";
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+
+    }
+
+});
+
+// Logout
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+
+    try {
+
+        await signOut(auth);
+        window.location.replace("student-login.html");
+
+    } catch(error) {
+
+        console.error("Logout Error:", error);
+        alert("Unable to logout. Please try again.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
